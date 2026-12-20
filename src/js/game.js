@@ -1,10 +1,20 @@
+/* eslint-env browser */
+import Archer from './characters/Archer';
+import Warrior from './characters/Warrior';
+import Mage from './characters/Mage';
+import Dwart from './characters/Dwart';
+import Crossbowman from './characters/Crossbowman';
+import Demourge from './characters/Demourge';
+
 const characters = [
-  { name: 'мечник', health: 10 },
-  { name: 'маг', health: 100 },
-  { name: 'маг', health: 0 },
-  { name: 'лучник', health: 0 },
+  Archer,
+  Warrior,
+  Mage,
+  Dwart,
+  Crossbowman,
+  Demourge,
 ];
 
-const alive = characters.filter((item) => item.health > 0);
-
-export default alive;
+export default function play() {
+  document.querySelector('#status').textContent = `Загружено классов персонажей: ${characters.length}.`;
+}
