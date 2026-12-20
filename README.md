@@ -1,12 +1,18 @@
 # RPG-game
 
-Домашнее задание 13 по теме «Рабочее окружение современного проекта». Babel собирает пример с фильтрацией персонажей, а ESLint проверяет исходный код по правилам Airbnb.
+Домашнее задание 14, тема 4.2 «Модули и webpack».
 
 ```sh
 npm ci
 npm run lint
 npm run build
-node -p "require('.').default"
+npm start
 ```
 
-После сборки Babel создаёт `dist/index.js`. Последняя команда выводит двух персонажей с положительным здоровьем — мечника (10) и мага (100).
+После запуска сервера откройте [http://127.0.0.1:8080](http://127.0.0.1:8080).
+Команда `npm run build` собирает проект в режиме production.
+Для сборки в режиме development выполните `npm run build:dev`.
+
+Webpack использует `src/index.js` как точку входа. Babel обрабатывает JavaScript,
+MiniCssExtractPlugin извлекает CSS в `dist/style.css`, а HtmlWebpackPlugin
+подключает CSS и JS в `dist/index.html`. Сервер раздаёт каталог `dist`.

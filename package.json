@@ -4,14 +4,19 @@
   "description": "RPG game project",
   "main": "dist/index.js",
   "scripts": {
-    "build": "babel src -d dist",
-    "lint": "eslint ."
+    "build": "webpack --mode production",
+    "lint": "eslint .",
+    "build:dev": "webpack --mode development",
+    "start": "http-server dist -a 127.0.0.1 -p 8080 -c-1"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GermanBorovets/RPG-game.git"
   },
-  "keywords": ["rpg", "javascript"],
+  "keywords": [
+    "rpg",
+    "javascript"
+  ],
   "author": "German Borovets",
   "license": "ISC",
   "dependencies": {
@@ -19,10 +24,16 @@
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
-    "@babel/cli": "^7.26.0",
     "@babel/preset-env": "^7.26.0",
+    "babel-loader": "^10.1.1",
+    "css-loader": "^7.1.5",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "15.0.0",
-    "eslint-plugin-import": "^2.31.0"
+    "eslint-plugin-import": "^2.31.0",
+    "html-webpack-plugin": "^5.6.8",
+    "http-server": "^14.1.1",
+    "mini-css-extract-plugin": "^2.10.2",
+    "webpack": "^5.114.1",
+    "webpack-cli": "^6.0.1"
   }
 }

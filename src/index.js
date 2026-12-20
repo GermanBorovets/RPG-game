@@ -1,10 +1,6 @@
-const characters = [
-  { name: 'мечник', health: 10 },
-  { name: 'маг', health: 100 },
-  { name: 'маг', health: 0 },
-  { name: 'лучник', health: 0 },
-];
+/* eslint-env browser */
+import './css/style.css';
+import alive from './js/game';
 
-const alive = characters.filter((item) => item.health > 0);
-
-export default alive;
+const names = alive.map((character) => character.name).join(', ');
+document.querySelector('#status').textContent = `Персонажи с положительным здоровьем: ${names}.`;
